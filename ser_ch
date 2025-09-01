@@ -1,0 +1,14 @@
+#!/bin/bash
+echo "Enter a service you want to check of a system"
+read input
+service=$(which $input)
+check=$(echo $?)
+if [[ $check -eq 0 ]]
+then
+	echo "$input is on a system"
+	echo "The version of $($input -v)"
+else
+	echo "$input isn't in a system"
+fi
+
+ 
